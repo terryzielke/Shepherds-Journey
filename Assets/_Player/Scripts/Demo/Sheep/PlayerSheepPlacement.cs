@@ -268,11 +268,14 @@ public sealed class PlayerSheepPlacement : MonoBehaviour
         // thang, even tho the mouse is aimed at one lil point.
         Vector3 boxCenter = position + rotation * heldSheep.LocalBoxCenter;
 
-        if (Physics.Linecast(reachOrigin.position, boxCenter, aimLayers, QueryTriggerInteraction.Ignore)) 
+        // Check that the sheep's whole body fits at the target.
+        if (Physics.CheckBox(boxCenter, heldSheep.BoxHalfSize, rotation,
+                clearanceLayers, QueryTriggerInteraction.Ignore))
             return false;
 
-        // Curve = visual guide, a straight reach test prevents placement through shit
-        if (Physics.Linecast(reachOrigin.position, boxCenter, aimLayers, QueryTriggerInteraction.Ignore))
+        // Check that the player can reach the target without going through a wall.
+        if (Physics.Linecast(reachOrigin.position, boxCenter, aimLayers,
+                QueryTriggerInteraction.Ignore))
             return false;
 
         pose = new Pose(position, rotation);

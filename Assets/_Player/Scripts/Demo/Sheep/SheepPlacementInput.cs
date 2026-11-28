@@ -14,7 +14,7 @@ using UnityEngine.InputSystem;
 public sealed class SheepPlacementInput : MonoBehaviour
 {
     // OPTIONAL! This is only needed for the DEMO keyboard shortcut.
-   // [SerializeField] private DemoSpecialSheepInventory demoInventory;
+   [SerializeField] private DemoSpecialSheepInventory demoInventory;
 
     private PlayerSheepPlacement placement;
     private InputAction aim;
@@ -51,8 +51,8 @@ public sealed class SheepPlacementInput : MonoBehaviour
             return;
         }
 
-        //if (demoInventory != null && Pressed(callDemoSheep))
-         //   demoInventory.TryCall();
+        if (demoInventory != null && Pressed(callDemoSheep))
+        demoInventory.TryCall();
 
         // Give inventory UI clock to the UI whist cursor is ovr it.
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
