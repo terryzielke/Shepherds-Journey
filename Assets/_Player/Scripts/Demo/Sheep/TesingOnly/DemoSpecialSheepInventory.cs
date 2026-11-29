@@ -33,6 +33,8 @@ public sealed class DemoSpecialSheepInventory : MonoBehaviour, ISheepSurfaceRule
 
 
 
+    /// <summary>Spawns and attaches a demo sheep if the carry slot is empty.</summary>
+    /// <returns>True if the sheep is successfully called and held.</returns>
     public bool TryCall()
     {
         // Only one demo sheep exists at a time. Calling also requires
@@ -58,6 +60,10 @@ public sealed class DemoSpecialSheepInventory : MonoBehaviour, ISheepSurfaceRule
 
 
 
+    /// <summary>Validates placement based on the surface angle.</summary>
+    /// <param name="sheep">The sheep being placed.</param>
+    /// <param name="hit">The detected surface.</param>
+    /// <returns>True if the surface is permitted.</returns>
     bool ISheepSurfaceRules.AllowsSurface(PlaceableSheep sheep, RaycastHit hit)
     {
         // A flat floor points up with a Y of 1... a wall points sideways with a 
