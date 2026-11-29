@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7000901515186220358}
   - component: {fileID: 4223855569712946845}
   - component: {fileID: 6869578483584856714}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sphere
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -125,7 +125,7 @@ GameObject:
   - component: {fileID: -8402803447480961763}
   - component: {fileID: 1090662470056501161}
   - component: {fileID: 8279131137210270480}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sheep
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -230,8 +230,10 @@ MonoBehaviour:
   acceleration: 25
   turnSpeed: 720
   sidePointDistance: 2
-  landingSpotDistance: 2
   pointReachedDistance: 0.5
-  maxRunTime: 6
+  landingSpotDistance: 2
+  maxCarryRunTime: 6
   jumpDuration: 0.5
   jumpHeight: 1.5
+  returnReachedDistance: 1.5
+  maxReturnRunTime: 12
