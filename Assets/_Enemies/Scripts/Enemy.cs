@@ -4,7 +4,7 @@ using UnityEngine;
 using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(BoxCollider), typeof(Rigidbody))]
-public class Enemy : MonoBehaviour
+public abstract class Enemy : MonoBehaviour
 {
     // Refer to this list once animations are implemented
     public enum EnemyState
@@ -33,10 +33,23 @@ public class Enemy : MonoBehaviour
     protected Timer patrolDelay = new Timer();
     protected Timer attackCooldown = new Timer();
 
-    private Vector2 patrolTarget;
+    // Used for patrolling + directional attacks
+    // These cases should never overlap with each other and are overwritten in their respective states
+    private Vector2 targetPoint;
 
     // Read-only variable 
-    public EnemyState State { get; private set; } = EnemyState.Idle;
+    private EnemyState _state = EnemyState.Idle;
+    public EnemyState State 
+    { 
+        get => _state; 
+        private set
+        {
+            if (_state == value) return;
+            _state = value;
+            StateChanged?.Invoke(_state);
+        }
+    } 
+
     public event Action<EnemyState> StateChanged;
 
     protected BoxCollider bc;
@@ -81,8 +94,6 @@ public class Enemy : MonoBehaviour
     {
         State = EnemyState.Idle;
 
-        rb.linearVelocity = Vector3.zero;
-
         if (Vector3.Distance(transform.position, playerObject.transform.position) <= alertRadius)
         {
             State = EnemyState.Alerted;
@@ -91,12 +102,13 @@ public class Enemy : MonoBehaviour
 
         if (!patrolDelay.IsRunning)
         {
-            float minX = homePosition.x - wanderRadius;
-            float minZ = homePosition.z - wanderRadius; 
-            float maxX = homePosition.x + wanderRadius;
-            float maxZ = homePosition.z + wanderRadius;
 
-            patrolTarget = new Vector2(Random.Range(minX, maxX), Random.Range(minZ, maxZ));
+            Vector2 randomCircle = Random.insideUnitCircle * wanderRadius;
+            
+            float radiusX = homePosition.x + randomCircle.x;
+            float radiusZ = homePosition.z + randomCircle.y;
+
+            targetPoint = new Vector2(radiusX, radiusZ);
             State = EnemyState.Patrol;
         }
     }
@@ -107,7 +119,7 @@ public class Enemy : MonoBehaviour
     /// </summary>
     protected virtual void Patrol()
     {
-        Vector3 targetPosition = new Vector3(patrolTarget.x, transform.position.y, patrolTarget.y);
+        Vector3 targetPosition = new Vector3(targetPoint.x, transform.position.y, targetPoint.y);
         Vector3 direction = targetPosition - transform.position;
 
         float turnSpeed = 180f;
@@ -142,13 +154,7 @@ public class Enemy : MonoBehaviour
     private IEnumerator TemporaryCoroutine()
     {
         yield return new WaitForSeconds(3f);
-
-        // Switch to Attack unless current state is Attack
-        // Else switch to Flee state
-        if (State != EnemyState.Attack)
-            State = EnemyState.Attack;
-        else
-            State = EnemyState.Flee;
+        State = EnemyState.Attack;
 
         tempCoroutine = null;
     }
@@ -160,19 +166,39 @@ public class Enemy : MonoBehaviour
     protected virtual void Alerted()
     {
         // Change game state to combat here
+        // Somewhat reliant on animations to continue
 
         if (tempCoroutine == null)
             tempCoroutine = StartCoroutine(TemporaryCoroutine());
     }
 
     /// <summary>
+    /// Initiates an attack.
+    /// Must be overriden by child classes for attacks to function.
+    /// </summary>
+    /// <returns> Whether or not the attack has finished.</returns>
+    protected abstract bool InitiateAttack();
+
+    /// <summary>
     /// Enemy initiates its attack, then goes on cooldown.
     /// Every attack decreases attackCount by 1 until it reaches 0, where it switches to Flee state.
     /// If all sheep have been scared off, switch to Idle state and exit combat.
     /// </summary>
-    protected virtual void Attack()
+    protected void Attack()
     {
-        attackCooldown.Start(cooldownTimer);
+        if (attackCooldown.IsRunning) return;
+
+        if (attackCount <= 0)
+        {
+            State = EnemyState.Flee;
+            return;
+        }
+
+        if (InitiateAttack())
+        {
+            attackCooldown.Start(cooldownTimer);
+            attackCount -= 1;
+        }
     }
 
     /// <summary>
@@ -181,7 +207,10 @@ public class Enemy : MonoBehaviour
     /// </summary>
     protected virtual void Flee()
     {
+        // Change game state to combat here
+        // Reliant on animations to continue
 
+        Destroy(gameObject, 3f);
     }
 
 
