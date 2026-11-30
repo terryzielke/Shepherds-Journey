@@ -62,7 +62,7 @@ public sealed class PlayerSheepPlacement : MonoBehaviour
 
 
     //Player movement can read this and decide whether we wanna allow sprint/
-    private bool IsHoldingSheep => heldSheep != null;
+    public bool IsHoldingSheep => heldSheep != null;
     public bool CanHold => isActiveAndEnabled && !IsHoldingSheep;
 
 
