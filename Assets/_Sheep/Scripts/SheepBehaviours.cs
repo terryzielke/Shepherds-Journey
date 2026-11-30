@@ -108,6 +108,10 @@ public class SheepBehaviours : MonoBehaviour
     public void KeptInCrook(GameObject selfObject)
     {
         //Code to send magical sheep into sheep inventory system.
+
+        //Call to Sheep manager before destroying object so the instance is properly stored/tracked
+        //SheepInventoryManager.Instance.AddMagicSheep(definition)  <---- or whatever code works with Terry's sheep manager
+
         Destroy(selfObject);
     }
 

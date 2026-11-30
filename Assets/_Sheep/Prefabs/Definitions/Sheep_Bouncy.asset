@@ -15,10 +15,10 @@ MonoBehaviour:
   sheepName: Bouncy Sheep
   icon: {fileID: 0}
   description: Bouncy Sheep - disappears on pick up. Ability can be used as a trampoline.
-  sheepPrefab: {fileID: 0}
+  sheepPrefab: {fileID: 80396855798390836, guid: 1116ac7f14a9b794a8d4cdf1cf794551, type: 3}
   canFlee: 0
   canFollow: 0
-  movementSpeed: 3
+  movementSpeed: 4
   wanderRadius: 5
   ability: 2
   abilityForce: 10

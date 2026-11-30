@@ -16,7 +16,7 @@ MonoBehaviour:
   icon: {fileID: 0}
   description: Magnetic sheep - disappears on pick up. Ability can be used to adhere
     sheep to walls and traverse gaps
-  sheepPrefab: {fileID: 0}
+  sheepPrefab: {fileID: 178561734745145802, guid: bed0fb4de2de8f64385935c652202788, type: 3}
   canFlee: 0
   canFollow: 0
   movementSpeed: 3

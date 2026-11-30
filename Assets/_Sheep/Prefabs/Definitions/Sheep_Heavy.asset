@@ -16,10 +16,10 @@ MonoBehaviour:
   icon: {fileID: 0}
   description: Heavy Sheep - disappears on pick up. Ability can be used to weight
     down pressure plates.
-  sheepPrefab: {fileID: 0}
+  sheepPrefab: {fileID: 890077665849092596, guid: ac4ed117b168c52458223a97ad300ce7, type: 3}
   canFlee: 0
   canFollow: 0
-  movementSpeed: 3
+  movementSpeed: 1
   wanderRadius: 5
   ability: 1
   abilityForce: 5

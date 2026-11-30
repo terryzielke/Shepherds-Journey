@@ -47,35 +47,8 @@ public class SheepInstance : MonoBehaviour, IInteractable
         {
             Behaviours.playerTransform = playerObj.transform;
         }
-
-        if (definition != null)
-        {
-            //applies any specific physics/stats we want to apply to the magical sheep
-            ApplyDefinitionStats();
-        }
-
     }
 
-    void ApplyDefinitionStats()
-    {
-        Behaviours.agent.speed = definition.movementSpeed;
-
-        switch (definition.ability)
-        {
-            case SheepDefinition.SheepAbility.Heavy:
-                //specific physics surrounding Heavy Sheep
-                break;
-            case SheepDefinition.SheepAbility.Bouncy:
-                //specific physics surrounding Bouncy Sheep
-                break;
-            case SheepDefinition.SheepAbility.Magnetic:
-                //specific physics surrounding Magnetic Sheep
-                break;
-            case SheepDefinition.SheepAbility.Projectile:
-                //specific physics surrounding Projectile Sheep
-                break;
-        }
-    }
 
     void Update()
     {

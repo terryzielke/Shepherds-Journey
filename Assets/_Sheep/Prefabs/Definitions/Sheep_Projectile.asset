@@ -15,7 +15,7 @@ MonoBehaviour:
   sheepName: Projectile Sheep
   icon: {fileID: 0}
   description: 
-  sheepPrefab: {fileID: 0}
+  sheepPrefab: {fileID: 8610796876364644876, guid: ebdfcfdabbf03554d933bb1abc1ac874, type: 3}
   canFlee: 0
   canFollow: 0
   movementSpeed: 3
