@@ -1,5 +1,3 @@
 ﻿<Solution>
   <Project Path="Assembly-CSharp.csproj" />
-  <Project Path="DistantLands.Cozy.Editor.csproj" />
-  <Project Path="DistantLands.Cozy.Runtime.csproj" />
 </Solution>
