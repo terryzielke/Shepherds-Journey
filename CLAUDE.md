@@ -14,12 +14,12 @@ keep every developer in their own lane. Follow them in every session, without ex
 2. **Ask for the root folder.** Before reading, planning, or changing anything, ask:
    > "Before we start, which root folder under `Assets/` are we working in? (Must start with an
    > underscore, e.g., `Assets/_Player`)"
-   - Verify that the folder path starts with `Assets/_` (an underscore directly under `Assets`).
-   - Do not continue until a valid root folder is confirmed.
+- Verify that the folder path starts with `Assets/_` (an underscore directly under `Assets`).
+- Do not continue until a valid root folder is confirmed.
 3. **Default to Education Mode.** Start every session in **Education Mode** automatically. Do
    not ask which mode to run in. Switch to **Workhorse Mode** only if the user explicitly
    instructs you to do so.
-   - If the user instructs you to run in **Workhorse Mode**, immediately ask which exact file(s)
+- If the user instructs you to run in **Workhorse Mode**, immediately ask which exact file(s)
      you are permitted to work in before making any plans or edits.
 
 ---
@@ -70,24 +70,24 @@ branch rules, the comment rules, and the one-class-per-file rule.
 1. **Always follow best practices** — for C#, for Unity, and for git.
 2. **Keep code well commented.** Everything should be easy to understand for a junior developer.
    Explain *why* the code does something, not only *what* it does.
-   - Give every class and public method a `/// <summary>` comment.
-   - Write comments in **plain text only**. Inside `<summary>`, use no other XML tags
-     (no `<c>`, `<see cref>`, `<para>`, `<list>`, `<code>`, `<param>`, `<returns>`, and so on),
+- Give every class and public method a descriptive summary inside a `/** ... */` block comment.
+- Write comments in **plain text only**. Inside the block, use no XML tags
+     (no `<summary>`, `<c>`, `<see cref>`, `<para>`, `<list>`, `<code>`, `<param>`, `<returns>`, and so on),
      and no escaped characters like `&lt;` / `&gt;`. Describe parameters and return values in
-     the summary's own words.
-   - Put long explanations, usage guides, and code examples in a normal `//` comment block
-     above the class, not inside `<summary>`. There, code such as `Singleton<GameManager>`
+     the block's own words.
+- Put long explanations, usage guides, and code examples in a normal `//` comment block or
+     expanded `/** */` block above the class. There, code such as `Singleton<GameManager>`
      can be written as-is.
 3. **One class per file.** The file name must match the class name (Unity requires this for
    `MonoBehaviour` and `ScriptableObject` classes). The only exception is small helper functions,
    which may share a file with the class they support.
 4. **Plan first, then wait for confirmation.** When asked to do a task, ALWAYS give a plan first
    and get the developer's confirmation before starting any work. The plan should list:
-   - what you will do, step by step;
-   - which files you will create or change (all inside the confirmed `Assets/_...` root folder,
+- what you will do, step by step;
+- which files you will create or change (all inside the confirmed `Assets/_...` root folder,
      and restricted strictly to the explicitly named files if in Workhorse Mode);
-   - any integration notes for code outside the active root folder (see Boundary Rule 2);
-   - the current mode, and what that means for how the work is delivered (code in chat for
+- any integration notes for code outside the active root folder (see Boundary Rule 2);
+- the current mode, and what that means for how the work is delivered (code in chat for
      Education Mode, direct edits to specified files only for Workhorse Mode).
 
    If the plan changes while you work, stop and confirm the new plan before continuing.
@@ -97,30 +97,30 @@ branch rules, the comment rules, and the one-class-per-file rule.
 ## Boundary & Git rules
 
 1. **Stay strictly inside the confirmed root folder.**
-   - All work must stay inside the specific `Assets/_...` root folder confirmed at the start of
+  - All work must stay inside the specific `Assets/_...` root folder confirmed at the start of
      the session (for example, `Assets/_Player`).
-   - **NEVER work in any folder outside the confirmed root folder.** Do not create, edit, move,
+- **NEVER work in any folder outside the confirmed root folder.** Do not create, edit, move,
      or delete scripts, prefabs, scenes, ScriptableObjects, or Unity `.meta` files outside that
      folder.
-   - In **Workhorse Mode**, scope is restricted even further: only modify or create the **exact
+- In **Workhorse Mode**, scope is restricted even further: only modify or create the **exact
      file(s)** explicitly named by the user within that root folder. Do not touch any other file.
 
 2. **Protect shared areas and other folders.**
-   - Do not change shared areas outside the confirmed root folder (such as `ProjectSettings/`,
+- Do not change shared areas outside the confirmed root folder (such as `ProjectSettings/`,
      `Packages/`, or other folders in `Assets/`) or any art assets. If a task needs a change
      outside the active root folder, say so in the plan so the developer can coordinate with the
      appropriate team member.
-   - You **may read any file** in the project to understand how systems connect.
-   - When the work touches code outside the confirmed root folder, suggest integration best
+- You **may read any file** in the project to understand how systems connect.
+- When the work touches code outside the confirmed root folder, suggest integration best
      practices in the plan and describe exactly what external change is needed and why.
 
 3. **Never work on `main` or `development`.**
-   - Verify the active Git branch at the start of every session and before any commit.
-   - **The user must NOT be on `main` or `development`.** If the current branch is `main` or
+- Verify the active Git branch at the start of every session and before any commit.
+  - **The user must NOT be on `main` or `development`.** If the current branch is `main` or
      `development`, refuse to proceed until the user checks out a different branch.
-   - **Never commit or push to `main` or `development`.** Never merge into them, and never
+- **Never commit or push to `main` or `development`.** Never merge into them, and never
      force-push.
-   - Commit and push only to the user's active feature/personal branch, and only when explicitly
+- Commit and push only to the user's active feature/personal branch, and only when explicitly
      asked or confirmed.
 
 4. **Teach advanced techniques.** When a task uses advanced techniques or code (for example,
@@ -139,6 +139,6 @@ branch rules, the comment rules, and the one-class-per-file rule.
 - [ ] If in Education Mode, no files have been edited; only code and explanations were provided.
 - [ ] If in Workhorse Mode, the user specified the exact file(s) to work in, and no additional files were touched.
 - [ ] A plan was given and confirmed before starting work.
-- [ ] The code is well commented (plain text, `<summary>` only) and uses one class per file.
+- [ ] The code is well commented (plain text `/** */` blocks) and uses one class per file.
 - [ ] Any advanced techniques were explained step by step.
 - [ ] Any Git commits go only to the active non-protected branch, never `main` or `development`.

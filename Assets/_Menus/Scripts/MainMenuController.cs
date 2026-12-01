@@ -5,25 +5,18 @@ using UnityEngine.UI;
 
 namespace ShepherdsJourney.Menus
 {
-    /// <summary>
-    /// Runs the Main Menu at play time. The menu buttons call the public methods on this
-    /// component (Start Game, Options, Credits, Quit, Back).
-    ///
-    /// The menu has three "panels" (groups of UI). Only one is shown at a time:
-    ///   - the main panel (title and the four buttons),
-    ///   - the Options panel,
-    ///   - the Credits panel.
-    ///
-    /// The button connections are made by the editor tool
-    /// <c>Tools &gt; Shepherds Journey &gt; Build Main Menu</c> (see MainMenuSceneBuilder.cs),
-    /// but you can also connect them by hand in each Button's On Click () list.
-    /// </summary>
+    /*
+     * Runs the Main Menu at play time. The menu buttons call the public methods on this
+     * component (Start Game, Options, Credits, Quit, Back).
+     *
+     * The menu has three "panels"
+     *   - the main panel,
+     *   - the Options panel,
+     *   - the Credits panel.
+     */
     [DisallowMultipleComponent]
     public class MainMenuController : MonoBehaviour
     {
-        // NOTE: The editor tool sets these private fields by name through SerializedObject.
-        // If you rename a field here, update the matching name in MainMenuSceneBuilder.cs too.
-
         [Header("Scenes")]
         [Tooltip("Name of the scene that Start Game loads. The scene must be in the build scene list " +
                  "(File > Build Profiles), or Unity cannot load it.")]
@@ -39,19 +32,14 @@ namespace ShepherdsJourney.Menus
         [Tooltip("The panel shown when the player presses Credits.")]
         [SerializeField] private GameObject creditsPanel;
 
-        /// <summary>
-        /// Unity calls Start once, before the first frame. By then every OnEnable has run,
-        /// including the EventSystem's, so EventSystem.current is ready and we can select a button.
-        /// </summary>
         private void Start()
         {
-            // Always open on the main panel, even if a panel was left on in the scene by mistake.
             ShowOnly(mainPanel);
         }
 
-        /// <summary>
-        /// Loads the game scene. The Start Game button calls this.
-        /// </summary>
+        /*
+         * Loads the game scene. The Start Game button calls this.
+         */
         public void StartGame()
         {
             if (string.IsNullOrWhiteSpace(gameSceneName))
@@ -60,50 +48,45 @@ namespace ShepherdsJourney.Menus
                 return;
             }
 
-            // Check first, so a missing scene gives a clear message
-            // instead of Unity's more confusing load error.
+            // Check first, so a missing scene gives a clear message.
             if (!Application.CanStreamedLevelBeLoaded(gameSceneName))
             {
-                Debug.LogError($"[MainMenu] Cannot load scene '{gameSceneName}'. Check the name, and make sure " +
-                               "the scene is in the build scene list (File > Build Profiles).", this);
+                Debug.LogError($"[MainMenu] Cannot load scene '{gameSceneName}'. Check the name, and make sure the scene is in the build scene list (File > Build Profiles).", this);
                 return;
             }
 
             SceneManager.LoadScene(gameSceneName);
         }
 
-        /// <summary>
-        /// Shows the Options panel and hides the others. The Options button calls this.
-        /// </summary>
+        /*
+         * Shows the Options panel and hides the others. The Options button calls this.
+         */
         public void OpenOptions()
         {
             ShowOnly(optionsPanel);
         }
 
-        /// <summary>
-        /// Shows the Credits panel and hides the others. The Credits button calls this.
-        /// </summary>
+        /*
+         * Shows the Credits panel and hides the others. The Credits button calls this.
+         */
         public void OpenCredits()
         {
             ShowOnly(creditsPanel);
         }
 
-        /// <summary>
-        /// Goes back to the main panel. The Back buttons on the Options and Credits panels call this.
-        /// </summary>
+        /*
+         * Goes back to the main panel. The Back buttons on the Options and Credits panels call this.
+         */
         public void ClosePanels()
         {
             ShowOnly(mainPanel);
         }
 
-        /// <summary>
-        /// Quits the game. The Quit button calls this.
-        /// </summary>
+        /*
+         * Quits the game. The Quit button calls this.
+         */
         public void Quit()
         {
-            // Application.Quit() does nothing in the Unity Editor, so in the editor we stop Play mode
-            // instead. "#if UNITY_EDITOR" means this code only exists in the editor. Without it,
-            // the UnityEditor reference would break player builds.
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #else
@@ -111,11 +94,9 @@ namespace ShepherdsJourney.Menus
 #endif
         }
 
-        /// <summary>
-        /// Turns on <paramref name="panelToShow"/>, turns off every other panel, and selects
-        /// that panel's first button.
-        /// </summary>
-        /// <param name="panelToShow">The panel that should be visible.</param>
+        /*
+         * Turns on selected panel, turns off every other panel.
+         */
         private void ShowOnly(GameObject panelToShow)
         {
             SetPanelActive(mainPanel, mainPanel == panelToShow);
@@ -125,10 +106,10 @@ namespace ShepherdsJourney.Menus
             SelectFirstSelectable(panelToShow);
         }
 
-        /// <summary>
-        /// Turns a panel on or off. Skips it if the reference was never set,
-        /// so a missing panel can't throw an error.
-        /// </summary>
+        /*
+         * Turns a panel on or off. Skips it if the reference was never set,
+         * so a missing panel can't throw an error.
+         */
         private static void SetPanelActive(GameObject panel, bool active)
         {
             if (panel != null)
@@ -137,11 +118,11 @@ namespace ShepherdsJourney.Menus
             }
         }
 
-        /// <summary>
-        /// Selects the first button (or other Selectable) inside a panel.
-        /// Why: gamepad and keyboard players move around a menu from the selected button.
-        /// If nothing is selected, they can't use the menu at all.
-        /// </summary>
+        /*
+         * Selects the first button (or other Selectable) inside a panel.
+         * Why: gamepad and keyboard players move around a menu from the selected button.
+         * If nothing is selected, they can't use the menu at all.
+         */
         private static void SelectFirstSelectable(GameObject panel)
         {
             if (panel == null || EventSystem.current == null)
