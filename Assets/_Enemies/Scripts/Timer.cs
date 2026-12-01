@@ -42,7 +42,7 @@ public class Timer
         if (TimeRemaining <= 0f)
         {
             TimeRemaining = 0f;
-            IsRunning= false;
+            IsRunning = false;
         }
     }
 }
