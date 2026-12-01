@@ -155,7 +155,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7140710468254070312}
   - component: {fileID: 4821009199918751739}
-  - component: {fileID: 3459434644069077604}
   - component: {fileID: 2181568272475026136}
   m_Layer: 0
   m_Name: DemoPlayer2
@@ -206,27 +205,6 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &3459434644069077604
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8631628902453653604}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 861b25a26af2a244ea69b8d8666aab8c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DemoPlayerController
-  moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  sprintAction: {fileID: -7471211009204490832, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  walkSpeed: 4
-  sprintSpeed: 7
-  turnSpeed: 720
-  jumpHeight: 1.2
-  gravity: -20
-  cameraTransform: {fileID: 0}
 --- !u!114 &2181568272475026136
 MonoBehaviour:
   m_ObjectHideFlags: 0
