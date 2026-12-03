@@ -183,13 +183,13 @@ namespace ShepherdsJourney.Core
         {
             if (string.IsNullOrWhiteSpace(sceneName))
             {
-                Debug.LogError("[GameController] LoadScene was called with an empty scene name.", this);
+                Debug.LogError($"[GameController] LoadScene was called with an empty scene name.", this);
                 return;
             }
 
             if (!Application.CanStreamedLevelBeLoaded(sceneName))
             {
-                Debug.LogError("[GameController] Cannot Load scene '{sceneName}'. Check the name, and make sure the scene is in the build scene list (File > Build Profiles).", this);
+                Debug.LogError($"[GameController] Cannot Load scene '{sceneName}'. Check the name, and make sure the scene is in the build scene list (File > Build Profiles).", this);
                 return;
             }
 
