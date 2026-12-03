@@ -1,18 +1,26 @@
+using ShepherdsJourney.Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace ShepherdsJourney.Menus
 {
-    /*
+    // WHY THIS SCRIPT ASKS THE GAMECONTROLLER TO LOAD SCENES AND QUIT
+    //
+    // The GameController owns scene loading and quitting for the whole game. If this menu did
+    // those jobs itself, any later change (a loading screen, a fade, saving before quitting)
+    // would have to be made in two places. So the menu only shows and hides its own panels,
+    // and hands every "big" action to the GameController.
+    //
+    // The GameController never needs to be placed in the menu scene. It creates itself before
+    // the first scene loads, so GameController.Instance is always safe to use here.
+
+    /**
      * Runs the Main Menu at play time. The menu buttons call the public methods on this
      * component (Start Game, Options, Credits, Quit, Back).
      *
-     * The menu has three "panels"
-     *   - the main panel,
-     *   - the Options panel,
-     *   - the Credits panel.
+     * The menu has three panels: the main panel, the Options panel, and the Credits panel.
+     * Only one of them is visible at a time.
      */
     [DisallowMultipleComponent]
     public class MainMenuController : MonoBehaviour
@@ -34,28 +42,23 @@ namespace ShepherdsJourney.Menus
 
         private void Start()
         {
+            // Free the cursor when the main menu is open.
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+
             ShowOnly(mainPanel);
         }
+
+        // ------------------------------------------------------------------------------------
+        // Button methods (hook these up to the menu buttons' OnClick events)
+        // ------------------------------------------------------------------------------------
 
         /*
          * Loads the game scene. The Start Game button calls this.
          */
         public void StartGame()
         {
-            if (string.IsNullOrWhiteSpace(gameSceneName))
-            {
-                Debug.LogError("[MainMenu] No game scene name is set on MainMenuController.", this);
-                return;
-            }
-
-            // Check first, so a missing scene gives a clear message.
-            if (!Application.CanStreamedLevelBeLoaded(gameSceneName))
-            {
-                Debug.LogError($"[MainMenu] Cannot load scene '{gameSceneName}'. Check the name, and make sure the scene is in the build scene list (File > Build Profiles).", this);
-                return;
-            }
-
-            SceneManager.LoadScene(gameSceneName);
+            GameController.Instance.LoadScene(gameSceneName);
         }
 
         /*
@@ -87,12 +90,12 @@ namespace ShepherdsJourney.Menus
          */
         public void Quit()
         {
-#if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-#else
-            Application.Quit();
-#endif
+            GameController.Instance.QuitGame();
         }
+
+        // ------------------------------------------------------------------------------------
+        // Panel helpers
+        // ------------------------------------------------------------------------------------
 
         /*
          * Turns on selected panel, turns off every other panel.
@@ -125,10 +128,7 @@ namespace ShepherdsJourney.Menus
          */
         private static void SelectFirstSelectable(GameObject panel)
         {
-            if (panel == null || EventSystem.current == null)
-            {
-                return;
-            }
+            if (panel == null || EventSystem.current == null) return;
 
             Selectable first = panel.GetComponentInChildren<Selectable>();
             if (first != null)

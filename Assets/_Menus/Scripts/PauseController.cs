@@ -58,10 +58,13 @@ namespace ShepherdsJourney.Menus
             if(pausePanel == null)
             {
                 Debug.LogError("[PauseController] No pause panel is set on PauseController.", this);
+                return;
             }
-            else if(pausePanel == gameObject)
+            
+            if(pausePanel == gameObject)
             {
                 Debug.LogError("[PauseController] The pause panel is set to the same GameObject as PauseController. This will cause an infinite loop.", this);
+                return;
             }
 
             // Always start with the pause panel hidden.
