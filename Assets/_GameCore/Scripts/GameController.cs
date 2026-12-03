@@ -17,11 +17,6 @@ namespace ShepherdsJourney.Core
     //        private void OnEnable()  { GameController.StateChanged += HandleStateChanged; }
     //        private void OnDisable() { GameController.StateChanged -= HandleStateChanged; }
     //
-    //        private void HandleStateChanged(GameState oldState, GameState newState)
-    //        {
-    //            pausePanel.SetActive(newState == GameState.Paused);
-    //        }
-    //
     // 4. Read the current state at any time:
     //        if (GameController.Instance.CurrentState == GameState.Playing) { ... }
     //
