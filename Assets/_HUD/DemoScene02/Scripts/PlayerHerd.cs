@@ -8,22 +8,26 @@ using UnityEngine;
  *
  * Right now it does two jobs:
  *   1. Counts how many sheep are in the herd.
- *   2. Finds every sheep standing inside the player's interaction range.
+ *   2. Finds every sheep standing inside the player's interaction range,
+ *      but only sheep whose type matches one of the prefabs in Sheep Prefabs.
  *
  * Setup:
  *   - Add this component to the player.
- *   - Every sheep needs a SheepCarriable component on its root object and a
- *     (non-trigger) collider somewhere on itself or its children.
+ *   - Fill Sheep Prefabs with the sheep prefabs this herd should recognise.
+ *     Every prefab needs a SheepInstance component with a SheepDefinition
+ *     assigned. A prefab without one is skipped and a warning is logged.
+ *   - Every sheep in the scene needs a (non-trigger) collider somewhere on
+ *     itself or its children.
  *   - Set Sheep Layer Mask to the layer the sheep are on. The project has no
  *     "Sheep" layer yet, so "Everything" works for now. The search still only
- *     returns sheep, it just has to look at more colliders to find them.
+ *     returns matching sheep, it just has to look at more colliders to find them.
  *
  * Example use from another script on the player:
  *
- *   IReadOnlyList<SheepCarriable> nearby = playerHerd.FindSheepInRange();
- *   foreach (SheepCarriable sheep in nearby)
+ *   IReadOnlyList<SheepInstance> nearby = playerHerd.FindSheepInRange();
+ *   foreach (SheepInstance sheep in nearby)
  *   {
- *       // do something with each sheep
+ *       // do something with each sheep, for example sheep.OnInteract();
  *   }
  */
 public class PlayerHerd : MonoBehaviour
@@ -43,12 +47,30 @@ public class PlayerHerd : MonoBehaviour
     [Min(0)]
     [SerializeField] private float herdFollowRange = 10f;
 
+    [Tooltip("The sheep prefabs to use as part of the herd. Only sheep whose SheepDefinition matches one of these prefabs will be found.")]
+    [SerializeField] private GameObject[] sheepPrefabs;
+
     [Tooltip("The layer mask for the sheep.")]
     [SerializeField] private LayerMask sheepLayerMask;
 
     private int herdCount;
     private readonly Collider[] overlapResults = new Collider[MaxOverlapResults];
-    private readonly List<SheepCarriable> sheepInRange = new List<SheepCarriable>(MaxOverlapResults);
+    private readonly List<SheepInstance> sheepInRange = new List<SheepInstance>(MaxOverlapResults);
+
+    // The sheep types this herd recognises, read from sheepPrefabs in Awake.
+    // A HashSet is used because we only ever ask "is this definition in here?",
+    // and a HashSet answers that instantly no matter how many items it holds.
+    private readonly HashSet<SheepDefinition> allowedDefinitions = new HashSet<SheepDefinition>();
+
+    /**
+     * Build the list of allowed sheep types from the prefabs.
+     * This runs in Awake (not Start) so the set is ready before any other
+     * script calls FindSheepInRange from its own Start method.
+     */
+    private void Awake()
+    {
+        CacheAllowedDefinitions();
+    }
 
     /**
      * Set the herd count to the starting sheep count.
@@ -90,7 +112,7 @@ public class PlayerHerd : MonoBehaviour
     /**
      * Finds every sheep inside the interaction range around the player.
      */
-    public IReadOnlyList<SheepCarriable> FindSheepInRange()
+    public IReadOnlyList<SheepInstance> FindSheepInRange()
     {
         // Clear the list of sheep in range.
         sheepInRange.Clear();
@@ -110,9 +132,14 @@ public class PlayerHerd : MonoBehaviour
 
         for(int i = 0; i < hitCount; i++)
         {
-            SheepCarriable sheep = overlapResults[i].GetComponentInParent<SheepCarriable>();
+            SheepInstance sheep = overlapResults[i].GetComponentInParent<SheepInstance>();
             
             if (sheep == null)
+            {
+                continue;
+            }
+
+            if (sheep.definition == null || !allowedDefinitions.Contains(sheep.definition))
             {
                 continue;
             }
@@ -123,6 +150,42 @@ public class PlayerHerd : MonoBehaviour
             }
         }
         return sheepInRange;
+    }
+
+    /**
+     * Build the set of allowed sheep types from the prefabs.
+     */
+    private void CacheAllowedDefinitions()
+    {
+        allowedDefinitions.Clear();
+
+        if(sheepPrefabs == null || sheepPrefabs.Length == 0)
+        {
+            Debug.LogWarning("No sheep prefabs assigned to PlayerHerd. No sheep will be recognised.");
+            return;
+        }
+
+        foreach(GameObject prefab in sheepPrefabs)
+        {
+            if (prefab == null) continue;
+
+            SheepInstance prefabSheep = prefab.GetComponent<SheepInstance>();
+
+            if (prefabSheep == null)
+            {
+                Debug.LogWarning($"Sheep prefab {prefab.name} does not have a SheepInstance component. It will be ignored.", this);
+                continue;
+            }
+
+            if(prefabSheep.definition == null)
+            {
+                Debug.LogWarning($"Sheep prefab {prefab.name} does not have a SheepDefinition assigned. It will be ignored.", this);
+                continue;
+            }
+
+            // HashSet.Add returns false if the item was already in the set, so we can use that to detect duplicates.
+            allowedDefinitions.Add(prefabSheep.definition);
+        }
     }
 
     /**

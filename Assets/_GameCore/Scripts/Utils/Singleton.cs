@@ -42,11 +42,11 @@ namespace ShepherdsJourney.Core
     // true "one per game" managers. For data shared between scenes, a ScriptableObject is often
     // better. To tell other systems that something happened, use an event.
 
-    /// <summary>
-    /// Base class for a MonoBehaviour that should have exactly one copy in the game, reachable
-    /// from any script through ClassName.Instance. Typical examples are a GameManager or an
-    /// AudioManager. See the "HOW TO USE" notes above this class.
-    /// </summary>
+    /**
+     * Base class for a MonoBehaviour that should have exactly one copy in the game, reachable
+     * from any script through ClassName.Instance. Typical examples are a GameManager or an
+     * AudioManager. See the "HOW TO USE" notes above this class.
+     */
     public abstract class Singleton<T> : MonoBehaviour where T : Singleton<T>
     {
         // A static field inside a generic class is NOT shared by every singleton. C# makes a separate
@@ -54,17 +54,17 @@ namespace ShepherdsJourney.Core
         // have their own _instance. That's what lets one base class serve many managers.
         private static T _instance;
 
-        /// <summary>
-        /// True if a live instance is registered right now. Never searches the scene and never throws.
-        /// </summary>
+        /**
+         * True if a live instance is registered right now. Never searches the scene and never throws.
+         */
         public static bool IsInitialized => _instance != null;
 
-        /// <summary>
-        /// The one instance. If it hasn't registered yet (for example, another script's Awake ran
-        /// first), we search the scene for it.
-        /// Throws an InvalidOperationException with a clear message if none exists. A loud error is
-        /// easier to fix than a hidden auto-created object or a confusing NullReferenceException later.
-        /// </summary>
+        /**
+         * The one instance. If it hasn't registered yet (for example, another script's Awake ran
+         * first), we search the scene for it.
+         * Throws an InvalidOperationException with a clear message if none exists. A loud error is
+         * easier to fix than a hidden auto-created object or a confusing NullReferenceException later.
+         */
         public static T Instance
         {
             get
@@ -81,12 +81,12 @@ namespace ShepherdsJourney.Core
             }
         }
 
-        /// <summary>
-        /// Safe way to get the instance. Returns true and fills in "instance" if one exists.
-        /// Returns false (and sets "instance" to null) instead of throwing when there isn't one.
-        /// Use this in OnDisable and OnDestroy. When the game quits or a scene unloads, Unity
-        /// destroys objects in no fixed order, so the singleton may already be gone.
-        /// </summary>
+        /**
+         * Safe way to get the instance. Returns true and fills in "instance" if one exists.
+         * Returns false (and sets "instance" to null) instead of throwing when there isn't one.
+         * Use this in OnDisable and OnDestroy. When the game quits or a scene unloads, Unity
+         * destroys objects in no fixed order, so the singleton may already be gone.
+         */
         public static bool TryGetInstance(out T instance)
         {
             // Note on "== null": Unity changes == for its objects. A destroyed object that C# still
@@ -102,16 +102,16 @@ namespace ShepherdsJourney.Core
             return instance != null;
         }
 
-        /// <summary>
-        /// Override and return false for a singleton that should be destroyed with its scene
-        /// (for example, a manager for one level). The default, true, keeps it alive across scene loads.
-        /// </summary>
+        /**
+         * Override and return false for a singleton that should be destroyed with its scene
+         * (for example, a manager for one level). The default, true, keeps it alive across scene loads.
+         */
         protected virtual bool PersistAcrossScenes => true;
 
-        /// <summary>
-        /// Registers this object as the instance, or destroys it if one already exists.
-        /// Subclasses that override Awake must call base.Awake() first.
-        /// </summary>
+        /**
+         * Registers this object as the instance, or destroys it if one already exists.
+         * Subclasses that override Awake must call base.Awake() first.
+         */
         protected virtual void Awake()
         {
             // A duplicate: usually a second copy in a scene, or the scene that holds the persistent
@@ -153,10 +153,10 @@ namespace ShepherdsJourney.Core
             }
         }
 
-        /// <summary>
-        /// Clears the static reference when the instance is destroyed, so nothing keeps a dead object.
-        /// Subclasses that override OnDestroy must call base.OnDestroy().
-        /// </summary>
+        /**
+         * Clears the static reference when the instance is destroyed, so nothing keeps a dead object.
+         * Subclasses that override OnDestroy must call base.OnDestroy().
+         */
         protected virtual void OnDestroy()
         {
             // Only clear it if WE are the instance. A duplicate being destroyed must not wipe out
